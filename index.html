@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生成小红书文案</title>
+</head>
+<body>
+    <h1>生成小红书文案</h1>
+    <form id="form">
+        <label for="episode">你最近看过且推荐的一期《毛雪汪》是哪一期？</label><br>
+        <input type="text" id="episode" name="episode" required><br><br>
+        <label for="reason">推荐的理由是什么？</label><br>
+        <input type="text" id="reason" name="reason" required><br><br>
+        <button type="submit">生成文案</button>
+    </form>
+    
+    <h2>生成的文案：</h2>
+    <p id="generated-copy"></p>
+    
+    <script>
+        // 当表单提交时执行
+        document.getElementById('form').addEventListener('submit', function(event) {
+            event.preventDefault(); // 防止表单刷新页面
+
+            // 获取用户输入
+            var episode = document.getElementById('episode').value;
+            var reason = document.getElementById('reason').value;
+
+            // 创建文案
+            var generatedCopy = `最近我看了一期超有趣的《毛雪汪》——${episode}！绝对值得推荐！这期的亮点是${reason}。如果你也喜欢这个话题的话，快去看吧！`;
+
+            // 显示生成的文案
+            document.getElementById('generated-copy').innerText = generatedCopy;
+        });
+    </script>
+</body>
+</html>
